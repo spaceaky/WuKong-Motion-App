@@ -1,0 +1,377 @@
+.monitor-page {
+  padding: 16rpx 20rpx 120rpx;
+  min-height: 100vh;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72rpx;
+  margin-bottom: 12rpx;
+  padding: 0 8rpx;
+}
+
+.nav-left, .nav-right {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.nav-right {
+  text-align: right;
+  font-size: 36rpx;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.kpi-area {
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+/* 通用 kpi 样式（非平板场景备用） */
+.kpi-main {
+  margin-bottom: 4rpx;
+}
+
+.kpi-main .data-primary {
+  font-size: 64rpx;
+}
+
+.kpi-main .kpi-unit {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 26rpx;
+  color: var(--color-text-muted);
+}
+
+.kpi-unit {
+  font-size: 36rpx;
+  color: var(--color-text-secondary);
+  margin-left: 8rpx;
+}
+
+.kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.kpi-item {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.kpi-item.effective,
+.kpi-item.ok {
+  color: var(--color-success);
+}
+.plank-metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.metric-box {
+  flex: 1;
+  padding: 26rpx 18rpx;
+  border-radius: 18rpx;
+  background: #F9FAFB;
+  box-shadow: 0 2rpx 8rpx rgba(15, 23, 42, 0.06);
+  text-align: center;
+}
+
+.metric-label {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--color-text-muted);
+}
+
+.metric-value {
+  font-size: 54rpx;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.plank-kpi-row {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 4rpx;
+}
+
+.plank-kpi-card {
+  min-width: 190rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: #F9FAFB;
+}
+
+.plank-kpi-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+  margin-bottom: 4rpx;
+}
+
+.plank-kpi-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.plank-kpi-value.primary {
+  color: var(--color-primary);
+}
+
+.plank-kpi-value.success {
+  color: var(--color-success);
+}
+
+.curve-area {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16rpx 16rpx 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.curve-area-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.curve-canvas-wrap {
+  width: 100%;
+  display: block;
+  margin: 8rpx 0 0;
+}
+
+.curve-area .curve-canvas {
+  width: 100% !important;
+  height: 360rpx !important;
+  display: block;
+}
+
+.curve-tabs {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.curve-tab {
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.curve-tab.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.curve-legend {
+  margin-top: 4rpx;
+  text-align: center;
+}
+
+/* 平板支撑专属可视化 */
+.plank-visual {
+  margin: 8rpx 0 12rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.baseline-card {
+  padding-bottom: 16rpx;
+}
+
+.baseline-countdown {
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 12rpx;
+}
+
+.level-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.level-circle {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--color-border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #F9FAFB 0%, #EFF6FF 60%, #E5E7EB 100%);
+}
+
+.level-safe-zone {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 2rpx dashed rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 4rpx rgba(16, 185, 129, 0.12);
+}
+
+.level-bubble {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  position: absolute;
+  box-shadow: 0 4rpx 10rpx rgba(37, 99, 235, 0.4);
+  transition: transform 0.08s linear;
+}
+
+.level-bubble.danger {
+  background: var(--color-error);
+  box-shadow: 0 4rpx 10rpx rgba(239, 68, 68, 0.5);
+}
+
+.level-bubble.safe {
+  background: var(--color-success);
+  box-shadow: 0 4rpx 10rpx rgba(16, 185, 129, 0.5);
+}
+
+.level-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.level-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  text-align: center;
+}
+
+.level-range {
+  font-size: 22rpx;
+  color: var(--color-text-muted);
+}
+
+.stability-card {
+  margin-top: 4rpx;
+}
+
+.stability-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.stability-bar-bg {
+  flex: 1;
+  height: 16rpx;
+  border-radius: 999rpx;
+  background: #E5E7EB;
+  overflow: hidden;
+}
+
+.stability-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #22C55E);
+  border-radius: 999rpx;
+  transition: width 0.12s linear;
+}
+
+.stability-bar-fill.unstable {
+  background: linear-gradient(90deg, #F97316, #EF4444);
+}
+
+.stability-text {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  min-width: 160rpx;
+}
+
+.feedback-toast {
+  padding: 20rpx 32rpx;
+  border-radius: 16rpx;
+  background: #F9FAFB;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.feedback-toast.ok .feedback-icon,
+.feedback-toast.ok .feedback-text { color: var(--color-success); }
+.feedback-toast.err .feedback-icon,
+.feedback-toast.err .feedback-text { color: var(--color-error); }
+
+.feedback-text {
+  font-size: 28rpx;
+}
+
+.params-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+  padding: 0 8rpx;
+}
+
+.param-item {
+  flex: 1;
+  min-width: 200rpx;
+}
+
+.param-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--color-text-muted);
+  margin-bottom: 4rpx;
+}
+
+.param-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.param-value.warn {
+  color: var(--color-warning);
+}
+
+.btn-group-small {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.btn-group-small .btn {
+  flex: 1;
+  width: auto;
+}

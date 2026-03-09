@@ -1,0 +1,89 @@
+<view class="page result-page safe-bottom">
+  <view class="header">
+    <text class="result-title">🎉 {{typeName}}训练完成！</text>
+  </view>
+
+  <view class="card card-lg data-card">
+    <view class="kpi-grid">
+      <view class="kpi-cell" wx:if="{{isCountType}}">
+        <text class="kpi-label">总次数</text>
+        <text class="data-large">{{count}}</text>
+      </view>
+      <view class="kpi-cell" wx:if="{{!isCountType}}">
+        <text class="kpi-label">总时长</text>
+        <text class="data-large">{{durationText}}</text>
+      </view>
+      <view class="kpi-cell plank-highlight" wx:if="{{!isCountType && (type === 'plank' || type === 'side_plank')}}">
+        <text class="kpi-label">有效支撑</text>
+        <text class="data-large">{{effectiveDuration}}</text>
+      </view>
+      <view class="kpi-cell plank-highlight" wx:if="{{!isCountType && (type === 'plank' || type === 'side_plank')}}">
+        <text class="kpi-label">有效占比</text>
+        <text class="data-large">{{effectivePercent}}%</text>
+      </view>
+      <view class="kpi-cell">
+        <text class="kpi-label">标准度</text>
+        <text class="data-large">{{standardRate}}%</text>
+      </view>
+      <view class="kpi-cell">
+        <text class="kpi-label">{{scoreLabel}}</text>
+        <text class="data-large">{{depthScore}}分</text>
+      </view>
+      <view class="kpi-cell">
+        <text class="kpi-label">平均躯干倾斜偏差</text>
+        <text class="data-large">{{avgPitchDev}}°</text>
+      </view>
+    </view>
+
+    <!-- 平板支撑专属：五维雷达图 -->
+    <view wx:if="{{type === 'plank' || type === 'side_plank'}}">
+      <view class="radar-section">
+        <text class="section-title">五维表现雷达图</text>
+        <view class="radar-row">
+          <canvas type="2d" id="radarCanvas" class="radar-canvas"></canvas>
+          <view class="radar-legend text-caption">
+            <text>持久度：支撑总时长越长越好</text>
+            <text>稳定性：身体抖动越小越好</text>
+            <text>平衡力：左右横滚越接近 0° 越好</text>
+            <text>姿态标准度：躯干越接近一条直线越好</text>
+            <text>爆发力：越快进入标准姿态越好</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="curve-section">
+      <text class="section-title">数据曲线</text>
+      <canvas type="2d" id="resultCanvas" class="result-canvas" style="width: 100%; height: 320rpx;"></canvas>
+      <text class="text-caption">最大偏差 {{maxDev}}°</text>
+    </view>
+
+    <view class="extra-metrics" wx:if="{{type === 'squat' || type === 'lunge'}}">
+      <text class="text-body">膝盖超伸 {{kneeHyper}}次 · 峰值加速度 {{peakAcc}}g · 周期 {{avgCycle}}s</text>
+    </view>
+    <view class="extra-metrics" wx:elif="{{type === 'pushup'}}">
+      <text class="text-body">塌腰 {{collapseCount}}次 · 最小下降加速度 {{minAcc}}g</text>
+    </view>
+    <view class="extra-metrics" wx:elif="{{type === 'plank' || type === 'side_plank'}}">
+      <text class="text-body">无效姿态 {{invalidCount}}次 · 最大躯干偏差 {{maxPitchDev}}° · 抖动强度 {{avgAccVar}}</text>
+      <text class="text-body" wx:if="{{fatigueHint}}">{{fatigueHint}}</text>
+    </view>
+    <view class="extra-metrics" wx:elif="{{type === 'crunch'}}">
+      <text class="text-body">卷腹幅度评分 {{depthScore}}分 · 发力强度</text>
+    </view>
+    <view class="extra-metrics" wx:elif="{{type === 'lunge_stretch'}}">
+      <text class="text-body">拉伸幅度评分 {{depthScore}}分 · 拉伸建议已生成</text>
+    </view>
+  </view>
+
+  <view class="note text-caption">
+    九轴姿态监测 | 采样率50Hz，姿态精度±0.5° | 数据本地存储
+  </view>
+
+  <view class="actions">
+    <button class="btn-primary" bindtap="onSave">保存记录</button>
+    <button class="btn-secondary" bindtap="onAgain">再来一组</button>
+    <button class="btn-primary" open-type="share">生成分享卡片</button>
+  </view>
+  <view class="text-caption share-hint">分享给好友/朋友圈，展示成绩单与曲线截图</view>
+</view>

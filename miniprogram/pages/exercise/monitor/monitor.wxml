@@ -1,0 +1,148 @@
+<view class="page monitor-page safe-bottom">
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="onBack"><text class="nav-text">返回</text></view>
+    <text class="nav-title">{{pageTitle}}</text>
+    <view class="nav-right" bindtap="onClose">✕</view>
+  </view>
+
+  <!-- 核心数据区：计次类显示次数，计时类显示时长 -->
+  <view class="kpi-area">
+    <block wx:if="{{isCountExercise}}">
+      <view class="kpi-main">
+        <text class="data-primary">{{count}}</text>
+        <text class="kpi-unit">次</text>
+      </view>
+      <view class="kpi-row">
+        <text class="kpi-item">时长 {{durationText}}</text>
+        <text class="kpi-item {{pitchClass}}">倾角 {{pitchText}}°</text>
+        <text class="kpi-item">{{depthScoreLabel}}评分: {{depthScore}}分</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="plank-main-card card" wx:if="{{type === 'plank' || type === 'side_plank'}}">
+        <view class="plank-metrics-grid">
+          <view class="metric-row">
+            <view class="metric-box">
+              <text class="metric-value">{{durationText}}</text>
+              <text class="metric-label">已用时间</text>
+            </view>
+            <view class="metric-box">
+              <text class="metric-value">{{effectiveDuration}}</text>
+              <text class="metric-label">有效时间</text>
+            </view>
+          </view>
+          <view class="metric-row">
+            <view class="metric-box">
+              <text class="metric-value">{{postureDev}}°</text>
+              <text class="metric-label">姿态偏差</text>
+            </view>
+            <view class="metric-box">
+              <text class="metric-value">{{stabilityIndex}}</text>
+              <text class="metric-label">震颤指数</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <block wx:else>
+        <view class="kpi-main">
+          <text class="data-primary">{{durationText}}</text>
+          <text class="kpi-unit">训练总时间</text>
+        </view>
+        <view class="kpi-row">
+          <text class="kpi-item">训练评分 {{depthScore}}分</text>
+          <text class="kpi-item">训练类型 计时</text>
+        </view>
+      </block>
+    </block>
+  </view>
+
+  <!-- 平板支撑专属：水平仪 -->
+  <view class="plank-visual" wx:if="{{type === 'plank' || type === 'side_plank'}}">
+    <view class="card baseline-card" wx:if="{{!baselineCollected}}">
+      <text class="section-subtitle">训练前标准姿态采样</text>
+      <text class="text-caption">请进入你认为最标准的平板支撑姿势，保持不动 {{baselineSeconds}} 秒，系统会自动学习为本次训练的基准。</text>
+      <text class="baseline-countdown">剩余 {{baselineLeft}} 秒</text>
+    </view>
+
+    <view class="level-card card">
+      <text class="section-subtitle">实时姿态水平仪</text>
+      <view class="level-meter">
+        <view class="level-circle">
+          <view class="level-safe-zone"></view>
+          <view class="level-bubble {{bubbleDanger ? 'danger' : (bubbleEffective ? 'safe' : '')}}"
+                style="transform: translate({{bubbleX}}rpx, {{bubbleY}}rpx);"></view>
+        </view>
+        <view class="level-text-wrap">
+          <text class="level-range">绿色虚线圈内为有效支撑区（围绕你本次的标准姿态）</text>
+          <text class="level-text">
+            {{bubbleDanger ? '姿态偏离安全区，调整身体保持水平' : (bubbleEffective ? '已进入有效支撑区，计入有效时间' : '微调姿态，让腰部略微前倾')}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 曲线区：固定 360×440rpx，支持切换，异常段标红 -->
+  <view class="curve-area card curve-area-center">
+    <view class="curve-tabs" wx:if="{{type === 'plank' || type === 'side_plank'}}">
+      <text class="curve-tab {{curveType === 'pitch' ? 'active' : ''}}" data-type="pitch" bindtap="onSwitchCurve">躯干姿态</text>
+      <text class="curve-tab {{curveType === 'acc' ? 'active' : ''}}" data-type="acc" bindtap="onSwitchCurve">加速度</text>
+    </view>
+    <view class="curve-tabs" wx:else>
+      <text class="curve-tab {{curveType === 'pitch' ? 'active' : ''}}" data-type="pitch" bindtap="onSwitchCurve">躯干角度</text>
+      <text class="curve-tab {{curveType === 'acc' ? 'active' : ''}}" data-type="acc" bindtap="onSwitchCurve">加速度</text>
+      <text class="curve-tab {{curveType === 'gyro' ? 'active' : ''}}" data-type="gyro" bindtap="onSwitchCurve">角速度</text>
+    </view>
+    <view class="curve-canvas-wrap">
+      <canvas type="2d" id="curveCanvas" class="curve-canvas"></canvas>
+    </view>
+    <view class="curve-legend text-caption">
+      <text wx:if="{{curveType === 'pitch'}}">躯干前后倾角 {{currentPitch}}° · 红段为姿态异常</text>
+      <text wx:elif="{{curveType === 'acc'}}">垂直方向加速度 Az (m/s²)</text>
+      <text wx:else>躯干摆动角速度 Gx (°/s)</text>
+    </view>
+  </view>
+
+
+  <!-- 姿态提醒 -->
+  <view class="feedback-toast {{feedbackType}}" wx:if="{{feedbackText}}">
+    <text class="feedback-icon">{{feedbackType === 'ok' ? '✓' : '✕'}}</text>
+    <text class="feedback-text">{{feedbackText}}</text>
+  </view>
+
+  <!-- 特征参数（研发需求：24rpx 特征参数） -->
+  <view class="params-row">
+    <view class="param-item" wx:if="{{type === 'squat' || type === 'lunge'}}">
+      <text class="param-label">发力均匀度</text>
+      <text class="param-value {{uniformity < 80 ? 'warn' : ''}}">{{uniformity}}%</text>
+    </view>
+    <view class="param-item" wx:if="{{type === 'squat' || type === 'lunge'}}">
+      <text class="param-label">动作对称性</text>
+      <text class="param-value {{symmetry < 80 ? 'warn' : ''}}">{{symmetry}}%</text>
+    </view>
+    <view class="param-item" wx:if="{{type === 'pushup'}}">
+      <text class="param-label">发力对称性</text>
+      <text class="param-value">{{symmetry}}%</text>
+    </view>
+    <view class="param-item" wx:if="{{type === 'pushup'}}">
+      <text class="param-label">动作频率</text>
+      <text class="param-value">{{frequency}}次/分</text>
+    </view>
+    <!-- 平板支撑的抖动/姿态偏差已在顶部主卡片展示，这里不再重复 -->
+    <view class="param-item" wx:if="{{type === 'crunch'}}">
+      <text class="param-label">卷腹幅度</text>
+      <text class="param-value">{{depthScore}}分</text>
+    </view>
+    <view class="param-item" wx:if="{{type === 'lunge_stretch'}}">
+      <text class="param-label">拉伸幅度</text>
+      <text class="param-value">{{depthScore}}分</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮（距离 tab ≥20rpx） -->
+  <view class="btn-group-small">
+    <button class="btn btn-pause" bindtap="onPause">{{paused ? '继续' : '暂停'}}</button>
+    <button class="btn btn-end" bindtap="onEnd">结束</button>
+    <button class="btn btn-abort" bindtap="onAbort">放弃</button>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<view class="page mine-page">
+  <view class="header card">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/assets/icons/home.png'}}" mode="aspectFill" />
+    <text class="nickname">{{userInfo.nickName || '微信用户'}}</text>
+    <button wx:if="{{!userInfo.nickName}}" class="btn-secondary btn-sm" open-type="getUserInfo" bindgetuserinfo="onGetUserInfo">授权登录</button>
+  </view>
+
+  <view class="menu-list">
+    <navigator url="/pages/sensor-test/sensor-test" class="menu-item card">
+      <text class="title-tertiary">传感器测试</text>
+      <text class="arrow">›</text>
+    </navigator>
+    <navigator url="/pages/mine/records/records" class="menu-item card" wx:if="{{false}}">
+      <text class="title-tertiary">训练记录</text>
+      <text class="arrow">›</text>
+    </navigator>
+    <view class="menu-item card" bindtap="onClearStorage">
+      <text class="title-tertiary">清除本地数据</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer-note text-caption">
+    九轴姿态监测 | 采样率 50Hz，姿态精度 ±0.5°
+  </view>
+</view>

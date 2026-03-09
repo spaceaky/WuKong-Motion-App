@@ -1,0 +1,8 @@
+{
+  "compileType": "miniprogram",
+  "appid": "wx05ab4ab6aa8b4063",
+  "setting": {
+    "enhance": true,
+    "es6": true
+  }
+}

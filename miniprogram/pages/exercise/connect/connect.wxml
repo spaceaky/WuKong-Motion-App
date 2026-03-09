@@ -1,0 +1,29 @@
+<view class="page connect-page">
+  <view class="card card-lg main-card">
+    <text class="title-secondary">{{typeName}} 训练</text>
+    <text class="wear-desc text-body">请将 WuKong Motion 传感器佩戴在<text class="highlight"> {{wearPosition}} </text>，并保持蓝牙开启。</text>
+    <view class="status-row" wx:if="{{connecting}}">
+      <text class="text-caption">正在打开蓝牙并搜索设备…</text>
+    </view>
+    <view class="status-row" wx:elif="{{needCalibrate}}">
+      <text class="status-ok">✓ 连接成功，请进行校准</text>
+      <button class="btn-primary" style="margin-top:24rpx" bindtap="onStartCalibrate" disabled="{{calibrating}}">{{calibrating ? '校准中 ' + calibrateCount + 's' : '开始校准'}}</button>
+    </view>
+    <view class="status-row" wx:elif="{{connected}}">
+      <text class="status-ok">✓ 传感器已就绪</text>
+      <text class="text-caption" style="margin-top:8rpx">无需重复连接，可直接开始训练</text>
+    </view>
+    <view class="status-row" wx:elif="{{errorMsg}}">
+      <text class="status-err">{{errorMsg}}</text>
+    </view>
+    <view class="actions">
+      <button class="btn-primary" bindtap="onConfirm" disabled="{{!connected && !useMock}}">确认佩戴，开始训练</button>
+      <button class="btn-secondary" style="margin-top:24rpx" bindtap="onUseMock" wx:if="{{!connected && !needCalibrate}}">无设备，使用模拟数据</button>
+      <button class="btn-secondary" style="margin-top:24rpx" bindtap="onRetry" wx:if="{{errorMsg}}">重试连接</button>
+      <button class="btn-secondary" style="margin-top:24rpx" bindtap="onReconnect" wx:if="{{connected}}">重新连接</button>
+    </view>
+  </view>
+  <view class="tip text-caption">
+    若系统蓝牙里无法忽略 WuKong Motion 设备：小程序会在约 10 秒后自动尝试使用「已连接设备」连接，无需先断开。
+  </view>
+</view>

@@ -1,0 +1,34 @@
+<view class="page training-page">
+  <view class="header">
+    <text class="title-primary">训练</text>
+    <text class="subtitle text-caption">选择运动开始训练或查看历史</text>
+  </view>
+
+  <view class="quick-actions">
+    <view class="card quick-card" data-type="squat" bindtap="onStartExercise">
+      <text class="title-tertiary">深蹲</text>
+      <text class="text-caption">开始训练</text>
+    </view>
+    <view class="card quick-card" data-type="pushup" bindtap="onStartExercise">
+      <text class="title-tertiary">俯卧撑</text>
+      <text class="text-caption">开始训练</text>
+    </view>
+    <view class="card quick-card" data-type="plank" bindtap="onStartExercise">
+      <text class="title-tertiary">平板支撑</text>
+      <text class="text-caption">开始训练</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="title-secondary">最近记录</text>
+    <view class="card list-card" wx:if="{{records.length > 0}}">
+      <block wx:for="{{records}}" wx:key="id">
+        <view class="record-item" data-id="{{item.id}}" bindtap="onViewRecord">
+          <text class="record-type">{{item.typeName}}</text>
+          <text class="text-caption">{{item.summary}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="empty text-caption" wx:else>暂无训练记录</view>
+  </view>
+</view>

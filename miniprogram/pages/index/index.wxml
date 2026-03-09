@@ -1,0 +1,18 @@
+<view class="page index-page">
+  <view class="header">
+    <text class="title-primary">WuKong Motion 核心力量</text>
+    <text class="subtitle text-caption">九轴姿态监测 · 平板支撑专项训练</text>
+  </view>
+
+  <view class="exercise-cards">
+    <view class="card card-lg exercise-card" wx:for="{{exercises}}" wx:key="type" data-type="{{item.type}}" bindtap="onSelectExercise">
+      <view class="card-icon">{{item.icon}}</view>
+      <text class="title-secondary">{{item.name}}</text>
+      <text class="text-caption">{{item.brief}}</text>
+    </view>
+  </view>
+
+  <view class="footer-note text-caption">
+    采样率 50Hz · 姿态精度 ±0.5° · 隐私本地存储
+  </view>
+</view>

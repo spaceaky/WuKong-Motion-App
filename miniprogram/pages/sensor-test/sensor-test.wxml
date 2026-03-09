@@ -1,0 +1,45 @@
+<view class="page sensor-test-page safe-bottom">
+  <view class="card main-card">
+    <text class="title-secondary">连接状态</text>
+    <view class="status-row">
+      <text class="{{connected ? 'status-ok' : 'status-err'}}">
+        {{connected ? '已连接' : '未连接'}}
+        <text wx:if="{{deviceId}}"> ({{deviceId}})</text>
+      </text>
+    </view>
+    <view class="actions">
+      <button wx:if="{{!connected}}" class="btn-primary" bindtap="onGoConnect">去连接传感器</button>
+      <button wx:else class="btn-primary" bindtap="onStartStream" disabled="{{streaming}}">
+        {{streaming ? '正在读取…' : '开始读取数据'}}
+      </button>
+      <button wx:if="{{streaming}}" class="btn-secondary" style="margin-top:16rpx" bindtap="onStartStream">停止读取</button>
+    </view>
+  </view>
+
+  <view class="card data-card" wx:if="{{streaming}}">
+    <text class="title-secondary">实时数据（共 {{packetCount}} 包）</text>
+    <view class="text-caption tip-row" wx:if="{{packetCount > 0 && pitch === '0.00' && roll === '0.00'}}">若一直为 0，请打开 vConsole 查看 [BLE] 原始数据 与 [WIT] 校验失败 日志以确认设备协议</view>
+    <view class="data-grid">
+      <view class="data-item"><text class="label">Pitch</text><text class="value">{{pitch}}°</text></view>
+      <view class="data-item"><text class="label">Roll</text><text class="value">{{roll}}°</text></view>
+      <view class="data-item"><text class="label">Yaw</text><text class="value">{{yaw}}°</text></view>
+      <view class="data-item"><text class="label">Ax</text><text class="value">{{ax}}</text></view>
+      <view class="data-item"><text class="label">Ay</text><text class="value">{{ay}}</text></view>
+      <view class="data-item"><text class="label">Az</text><text class="value">{{az}}</text></view>
+      <view class="data-item"><text class="label">Gx</text><text class="value">{{gx}}</text></view>
+      <view class="data-item"><text class="label">Gy</text><text class="value">{{gy}}</text></view>
+      <view class="data-item"><text class="label">Gz</text><text class="value">{{gz}}</text></view>
+    </view>
+  </view>
+
+  <view class="card curve-card curve-card-center" wx:if="{{streaming}}">
+    <view class="curve-header">
+      <text class="title-secondary">曲线：{{curveLabel}}</text>
+      <text class="curve-tab" bindtap="onSwitchCurve">切换</text>
+    </view>
+    <view class="curve-canvas-wrap">
+      <canvas type="2d" id="curveCanvas" class="curve-canvas"></canvas>
+    </view>
+    <view class="text-caption curve-legend">蓝=Pitch 橙=Roll 绿=加速度Az 紫=角速度Gz · 约 1.6 秒实时</view>
+  </view>
+</view>
